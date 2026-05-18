@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bje6i4splorri"]
+
+[ext_resource type="Script" uid="uid://y4q3ewyfp81h" path="res://item_peluru.gd" id="1_ehhuj"]
+[ext_resource type="Texture2D" uid="uid://bocj6r3nav771" path="res://assets/icon_ability/Gemini_Generated_Image_dkpifwdkpifwdkpi.png" id="1_f8008"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ehhuj"]
+radius = 22.022715
+
+[node name="ItemPeluru" type="Area2D" unique_id=16710222]
+script = ExtResource("1_ehhuj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1251348392]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("1_f8008")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=940951086]
+shape = SubResource("CircleShape2D_ehhuj")

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bcnu1lmqkbp66"]
+
+[ext_resource type="Script" uid="uid://bxk8qe4mxk6by" path="res://scenes/ranjau.gd" id="1_4m76s"]
+[ext_resource type="Texture2D" uid="uid://fks8w86hhhq1" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (1).png" id="1_kxqgh"]
+[ext_resource type="Texture2D" uid="uid://bu1x82kb640mj" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (2).png" id="2_4m76s"]
+[ext_resource type="PackedScene" uid="uid://cd8v0wldijoh0" path="res://ledakan.tscn" id="2_84rat"]
+[ext_resource type="Texture2D" uid="uid://c4r2ym4ka11xe" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (3).png" id="3_7v3sv"]
+[ext_resource type="Texture2D" uid="uid://b6imayypd8rx5" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (4).png" id="4_84rat"]
+[ext_resource type="Texture2D" uid="uid://b584npa3ruy5s" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (5).png" id="5_ixg50"]
+[ext_resource type="Texture2D" uid="uid://ccqgq2r0yvevm" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop.png" id="6_uo1ku"]
+[ext_resource type="Script" uid="uid://bw4trb1s68tpr" path="res://scenes/animated_sprite_2d.gd" id="8_7v3sv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kxqgh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kxqgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4m76s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7v3sv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_84rat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ixg50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uo1ku")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4m76s"]
+radius = 43.333332
+
+[node name="ranjau" type="Area2D" unique_id=1170180130 groups=["musuh"]]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_4m76s")
+efek_ledakan = ExtResource("2_84rat")
+ledakan_scene = ExtResource("2_84rat")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=627515780]
+position = Vector2(3.3333335, -96.66667)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_kxqgh")
+script = ExtResource("8_7v3sv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644849052]
+position = Vector2(3.3333333, 0)
+shape = SubResource("CircleShape2D_4m76s")

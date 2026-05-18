@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6dq2scm6k28y"]
+
+[ext_resource type="Script" uid="uid://bgflcufim175v" path="res://peluru_bunker.gd" id="1_pywsb"]
+[ext_resource type="Texture2D" uid="uid://copce0jdkgktm" path="res://assets/bungker 1/hit/Gemini_Generated_Image_af6l1daf6l1daf6l.png" id="2_4pk06"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6t6n"]
+size = Vector2(1355, 469)
+
+[node name="PeluruBunker" type="Area2D" unique_id=652565427]
+scale = Vector2(0.015, 0.015)
+script = ExtResource("1_pywsb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=539046556]
+rotation = 0.49392816
+texture = ExtResource("2_4pk06")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197915976]
+position = Vector2(133.33334, 133.33334)
+rotation = 0.49392816
+shape = SubResource("RectangleShape2D_a6t6n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

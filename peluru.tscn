@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cw120s0b2ilhw"]
+
+[ext_resource type="Script" uid="uid://cpdpj6bv46gvd" path="res://peluru.gd" id="1_3kq1s"]
+[ext_resource type="Texture2D" uid="uid://dps6q20rweb7r" path="res://assets/plane/shoot/peluru.png" id="1_gp46o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gp46o"]
+size = Vector2(18, 5)
+
+[node name="Peluru" type="Area2D" unique_id=411938526]
+script = ExtResource("1_3kq1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44177155]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_gp46o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1409950962]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_gp46o")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

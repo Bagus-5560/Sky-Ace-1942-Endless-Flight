@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cd8v0wldijoh0"]
+
+[ext_resource type="Texture2D" uid="uid://1gc056dnxggd" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (6).png" id="1_36vs6"]
+[ext_resource type="Texture2D" uid="uid://bu0dlbypiml8e" path="res://assets/boom/Gemini_Generated_Image_wbkz8rwbkz8rwbkz2-ezgif.com-crop (7).png" id="2_nxmv1"]
+[ext_resource type="Script" uid="uid://2v48740wu0ml" path="res://ledakan.gd" id="3_bhyea"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cl5ca"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_36vs6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nxmv1")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Ledakan" type="AnimatedSprite2D" unique_id=238115613]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_cl5ca")
+frame_progress = 0.9517723
+script = ExtResource("3_bhyea")

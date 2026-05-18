@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://brk17i7rru57b"]
+
+[ext_resource type="Script" uid="uid://brosof7djtdxr" path="res://scenes/plane.gd" id="1_ec1pi"]
+[ext_resource type="Texture2D" uid="uid://yp5s7f4qiq24" path="res://assets/plane/fly/plane-fly1.png" id="1_n0b6s"]
+[ext_resource type="Texture2D" uid="uid://b5tt6v0vvp3nq" path="res://assets/plane/fly/plane-fly2.png" id="2_ec1pi"]
+[ext_resource type="Texture2D" uid="uid://dmyflpg6fonx" path="res://assets/plane/fly/plane-fly3.png" id="3_gvt5p"]
+[ext_resource type="Texture2D" uid="uid://dtyxar1mxkun7" path="res://assets/plane/fly/plane-fly4.png" id="4_lf188"]
+[ext_resource type="Texture2D" uid="uid://pjcucpbmxxx" path="res://assets/plane/crack/Gemini_Generated_Image_tvomadtvomadtvom_08-ezgif.com-crop.png" id="6_7mohe"]
+[ext_resource type="Texture2D" uid="uid://ddu4x7qwy52i" path="res://assets/plane/crack/Gemini_Generated_Image_tvomadtvomadtvom_08-ezgif.com-crop (1).png" id="7_nqcjx"]
+[ext_resource type="Texture2D" uid="uid://dia7st4eb7mpq" path="res://assets/plane/crack/Gemini_Generated_Image_tvomadtvomadtvom_08-ezgif.com-crop (2).png" id="8_31wwe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0b6s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n0b6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ec1pi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gvt5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lf188")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_7mohe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nqcjx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_31wwe")
+}],
+"loop": true,
+"name": &"hancur",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec1pi"]
+size = Vector2(137, 32)
+
+[node name="plane" type="RigidBody2D" unique_id=1163670497]
+position = Vector2(250, 0)
+script = ExtResource("1_ec1pi")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1928278428]
+scale = Vector2(0.38, 0.3)
+sprite_frames = SubResource("SpriteFrames_n0b6s")
+frame_progress = 0.12450974
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1030145021]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_ec1pi")

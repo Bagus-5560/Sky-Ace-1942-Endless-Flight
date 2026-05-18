@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bsyvj6js5p15m"]
+
+[ext_resource type="Script" uid="uid://cp5derh88nhpw" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bcnu1lmqkbp66" path="res://scenes/ranjau.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://br07qku6kboj1" path="res://awan.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://brk17i7rru57b" path="res://scenes/plane.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dk2rqv5vbumg7" path="res://bunker.tscn" id="4_272bh"]
+[ext_resource type="Script" uid="uid://cdvyumigsb3yk" path="res://parallax_background.gd" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cp4hxi0k7awcw" path="res://assets/background/ChatGPT Image 28 Apr 2026, 00.02.11.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://c1m34omfyv6g1" path="res://assets/icon_ability/Gemini_Generated_Image_fsms2pfsms2pfsms.png" id="8_5vw27"]
+
+[node name="Main" type="Node2D" unique_id=43638751]
+script = ExtResource("1_ig7tw")
+ranjau_scene = ExtResource("2_7mycd")
+awan_scene = ExtResource("2_lquwl")
+bunker_scene = ExtResource("4_272bh")
+
+[node name="Timer" type="Timer" parent="." unique_id=327877098]
+wait_time = 2.0
+autostart = true
+
+[node name="TimerAwan" type="Timer" parent="." unique_id=1344272762]
+wait_time = 3.0
+autostart = true
+
+[node name="TimerBunker" type="Timer" parent="." unique_id=1994503545]
+wait_time = 10.0
+autostart = true
+
+[node name="plane" parent="." unique_id=1163670497 instance=ExtResource("3_h2yge")]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1954573058]
+script = ExtResource("4_lquwl")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=870610408]
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1915297449]
+position = Vector2(-28.000002, 6)
+scale = Vector2(0.70744085, 0.8594515)
+texture = ExtResource("5_lquwl")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1418140035]
+
+[node name="LabelScore" type="Label" parent="CanvasLayer" unique_id=1023742057]
+anchors_preset = -1
+anchor_left = 0.020000001
+anchor_top = 0.039
+anchor_right = 0.020000001
+anchor_bottom = 0.039
+offset_left = -0.040000916
+offset_top = -0.27200127
+offset_right = 68.96
+offset_bottom = 22.727999
+theme_override_font_sizes/font_size = 24
+text = "SCORE: 0"
+
+[node name="ButtonRestartton" type="Button" parent="CanvasLayer" unique_id=1364805626]
+process_mode = 3
+visible = false
+offset_left = 530.0
+offset_top = 294.0
+offset_right = 672.0
+offset_bottom = 347.0
+theme_override_font_sizes/font_size = 32
+text = "RESTART"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=274315337]
+
+[node name="WadahNyawa" type="HBoxContainer" parent="CanvasLayer2" unique_id=1275289513]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_top = 15.0
+offset_right = -11.0
+offset_bottom = 77.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="Nyawa1" type="TextureRect" parent="CanvasLayer2/WadahNyawa" unique_id=200520564]
+layout_mode = 2
+texture = ExtResource("8_5vw27")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Nyawa2" type="TextureRect" parent="CanvasLayer2/WadahNyawa" unique_id=639222571]
+layout_mode = 2
+texture = ExtResource("8_5vw27")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Nyawa3" type="TextureRect" parent="CanvasLayer2/WadahNyawa" unique_id=113416273]
+layout_mode = 2
+texture = ExtResource("8_5vw27")
+expand_mode = 2
+stretch_mode = 4
+
+[connection signal="timeout" from="TimerBunker" to="." method="_on_timer_bunker_timeout"]
+[connection signal="pressed" from="CanvasLayer/ButtonRestartton" to="." method="_on_button_restartton_pressed"]

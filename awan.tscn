@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://br07qku6kboj1"]
+
+[ext_resource type="Script" uid="uid://nfry7xmfjw36" path="res://awan.gd" id="1_sdhdu"]
+[ext_resource type="Texture2D" uid="uid://d0pnt8phgk0m2" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_04.png" id="1_ughbu"]
+[ext_resource type="Texture2D" uid="uid://hesj2jcicb1f" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_05.png" id="2_sdhdu"]
+[ext_resource type="Texture2D" uid="uid://cnqft3yx7uki1" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_03.png" id="3_0vfis"]
+[ext_resource type="Texture2D" uid="uid://dowxgso6axki0" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_01.png" id="4_mb3js"]
+[ext_resource type="Texture2D" uid="uid://ddjcqxbe566xo" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_14.png" id="6_mb3js"]
+[ext_resource type="Texture2D" uid="uid://kcyeiwpfiupi" path="res://assets/three_and_cloud/Gemini_Generated_Image_ccgvkwccgvkwccgv (1)_15.png" id="7_no3mj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_no3mj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ughbu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_sdhdu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0vfis")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_mb3js")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mb3js")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_no3mj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Awan" type="Node2D" unique_id=1250339153]
+script = ExtResource("1_sdhdu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1533081087]
+sprite_frames = SubResource("SpriteFrames_no3mj")
+frame_progress = 0.23787235
+centered = false

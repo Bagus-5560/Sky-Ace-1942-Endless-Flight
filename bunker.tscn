@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dk2rqv5vbumg7"]
+
+[ext_resource type="Script" uid="uid://bag5wfox76h0l" path="res://bunker.gd" id="1_6tas0"]
+[ext_resource type="Texture2D" uid="uid://cjgq7chmb8kfk" path="res://assets/bungker 1/hit/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop.png" id="1_rlg4x"]
+[ext_resource type="Texture2D" uid="uid://bjo0hewagq1qq" path="res://assets/bungker 1/hit/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (2).png" id="2_6tas0"]
+[ext_resource type="PackedScene" uid="uid://b6dq2scm6k28y" path="res://peluru_bunker.tscn" id="2_r14h3"]
+[ext_resource type="Texture2D" uid="uid://beotie45tcd42" path="res://assets/bungker 1/hit/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (1).png" id="3_r14h3"]
+[ext_resource type="Texture2D" uid="uid://7j8tdhinwixj" path="res://assets/bungker 1/crack/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop.png" id="6_y1j5k"]
+[ext_resource type="Texture2D" uid="uid://cpbs5c2u5b7vu" path="res://assets/bungker 1/crack/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (1).png" id="7_wik2f"]
+[ext_resource type="Texture2D" uid="uid://brwqy8ws3sick" path="res://assets/bungker 1/crack/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (2).png" id="8_j4vf4"]
+[ext_resource type="Texture2D" uid="uid://xm1lvxp2kd1d" path="res://assets/bungker 1/crack/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (3).png" id="9_vo3q7"]
+[ext_resource type="Texture2D" uid="uid://deshie6hth550" path="res://assets/bungker 1/crack/Gemini_Generated_Image_fegqzxfegqzxfegq-ezgif.com-crop (4).png" id="10_265n0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otgw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rlg4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6tas0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r14h3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_y1j5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wik2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j4vf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vo3q7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_265n0")
+}],
+"loop": false,
+"name": &"hancur",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r14h3"]
+size = Vector2(176, 55)
+
+[node name="Bunker" type="Area2D" unique_id=74430841 groups=["musuh"]]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_6tas0")
+peluru_scene = ExtResource("2_r14h3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1136332640 groups=["musuh"]]
+position = Vector2(25.555555, -55.555557)
+sprite_frames = SubResource("SpriteFrames_otgw7")
+animation = &"hancur"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=137389094]
+position = Vector2(22.222223, -22.222221)
+shape = SubResource("RectangleShape2D_r14h3")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1988874974]
+position = Vector2(-75.55556, -74.44444)
+
+[node name="TimerNembak" type="Timer" parent="." unique_id=1856141825]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="TimerNembak" to="." method="_on_timer_nembak_timeout"]

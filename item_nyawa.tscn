@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b35yl2db115ai"]
+
+[ext_resource type="Script" uid="uid://bmmk1opkhk85f" path="res://item_nyawa.gd" id="1_rxenx"]
+[ext_resource type="Texture2D" uid="uid://02l8n82208u5" path="res://assets/icon_ability/Gemini_Generated_Image_d0l0tfd0l0tfd0l0.png" id="2_at71v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rxenx"]
+radius = 22.0
+
+[node name="ItemNyawa" type="Area2D" unique_id=1244702903 groups=["item"]]
+script = ExtResource("1_rxenx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=110224404]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_at71v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1442262308]
+shape = SubResource("CircleShape2D_rxenx")

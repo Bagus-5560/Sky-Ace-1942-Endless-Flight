@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dr26qpx5ny1ox"]
+
+[ext_resource type="Script" uid="uid://dv7nck8sui2cn" path="res://pause_menu.gd" id="1_hdmo1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdmo1"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+bg_color = Color(0.16470589, 0.16470589, 0.16470589, 0.6)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=320906045]
+process_mode = 3
+script = ExtResource("1_hdmo1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=653048164]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0, 0, 0, 0.15294118)
+
+[node name="HBoxContainer" type="MarginContainer" parent="." unique_id=647053628]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 80
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=351897156]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/HBoxContainer" unique_id=1951333607]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/HBoxContainer" unique_id=885945505]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="HighscoreLabel" type="Label" parent="HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1237117362]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "HIGH SCORE: 0"
+
+[node name="ResumeButton" type="Button" parent="HBoxContainer/HBoxContainer/VBoxContainer" unique_id=671161315]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "RESUME"
+
+[node name="ResetButtonResetButton" type="Button" parent="HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1684910770]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "RESTART"
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/HBoxContainer" unique_id=1203796864]
+custom_minimum_size = Vector2(300, 350)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdmo1")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/HBoxContainer/PanelContainer" unique_id=2097888156]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelTitle" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer/VBoxContainer2" unique_id=70679784]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Top 10 :"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Leaderboard" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer/VBoxContainer2" unique_id=450263443]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 24
+
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/VBoxContainer/ResetButtonResetButton" to="." method="_on_reset_button_reset_button_pressed"]

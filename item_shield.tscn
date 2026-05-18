@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://irfb5g53chat"]
+
+[ext_resource type="Texture2D" uid="uid://dnoeyc4o2phyd" path="res://assets/icon_ability/gemini-2026-05-01-001-Photoroom.png" id="1_1trvr"]
+[ext_resource type="Script" uid="uid://bwinkjxvrxfsl" path="res://item_shield.gd" id="1_xhh1g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1trvr"]
+radius = 21.095022
+
+[node name="ItemShield" type="Area2D" unique_id=515165390 groups=["item"]]
+script = ExtResource("1_xhh1g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711721622]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("1_1trvr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=94365795]
+shape = SubResource("CircleShape2D_1trvr")
